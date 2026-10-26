@@ -18,7 +18,7 @@ public class Program
         string bufferHasPassword = Console.ReadLine();
         bool hasPassword = bufferHasPassword == "Да" || bufferHasPassword == "да";
 
-        var result = CheckConfiguration(playersCount, memoryGb, isPublic, hasPassword);
+        string result = CheckConfiguration(playersCount, memoryGb, isPublic, hasPassword);
         Console.WriteLine(result);
     }
     public static string CheckConfiguration(int playersCount, int memoryGb, bool isPublic, bool hasPassword)

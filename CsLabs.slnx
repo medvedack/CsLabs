@@ -1,8 +1,13 @@
 <Solution>
-  <Folder Name="/lab02/">
-    <Project Path="lab02.Tests/lab02.Tests.csproj" Id="3f577840-da2e-44ee-a3f0-658089d75b95" />
+  <Folder Name="/sem-1-lab-02-server-config/">
     <Project Path="sem-1-lab-02-server-config/sem-1-lab-02-server-config.csproj" />
+    <Project Path="sem-1-lab-02-tests/sem-1-lab-02-tests.csproj" Id="c3af16df-80d3-48e3-a2c4-fcb89ea5e89e" />
   </Folder>
+  <Folder Name="/sem-1-lab-03-report-generator/">
+    <Project Path="sem-1-lab-03-report-generator/sem-1-lab-03-report-generator.csproj" Id="e3aceb0b-caba-4e40-a0e0-7c0bd840df35" />
+    <Project Path="sem-1-lab-03-tests/sem-1-lab-03-tests.csproj" Id="5110ae08-a272-4603-a477-da0907aac7b6" />
+  </Folder>
+  <Project Path="practice1/practice1.csproj" Id="1435b1bb-4d6d-41f2-8502-a838e970e6e0" />
   <Project Path="sem-1-lab-00/sem-1-lab-00.csproj" />
   <Project Path="sem-1-lab-01-server-monitoring/sem-1-lab-01-server-monitoring.csproj" />
 </Solution>
