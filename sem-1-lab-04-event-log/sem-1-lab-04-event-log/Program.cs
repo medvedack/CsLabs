@@ -32,96 +32,70 @@ public class Program
         return entries;
     }
 
-    public static LogEntry[] FilterByDate(LogEntry[] entries, DateTime date)
+    private static LogEntry[] CollectMatches(LogEntry[] entries, bool[] matches)
     {
         int count = 0;
-        for (int i = 0; i < entries.Length; i++)
+        for (int i = 0; i < matches.Length; i++)
         {
-            if (entries[i].Timestamp.Date == date.Date)
+            if (matches[i])
             {
                 count++;
             }
         }
-        LogEntry[] dateEntries = new LogEntry[count];
+
+        LogEntry[] result = new LogEntry[count];
         int position = 0;
         for (int i = 0; i < entries.Length; i++)
         {
-            if (entries[i].Timestamp.Date == date.Date)
+            if (matches[i])
             {
-                dateEntries[position] = entries[i];
+                result[position] = entries[i];
                 position++;
             }
         }
-        return dateEntries;
+        return result;
+    }
+
+    public static LogEntry[] FilterByDate(LogEntry[] entries, DateTime date)
+    {
+        bool[] matches = new bool[entries.Length];
+        for (int i = 0; i < entries.Length; i++)
+        {
+            matches[i] = entries[i].Timestamp.Date == date.Date;
+        }
+        return CollectMatches(entries, matches);
     }
 
     public static LogEntry[] FilterByLevel(LogEntry[] entries, string level)
     {
-        int count = 0;
+        bool[] matches = new bool[entries.Length];
         for (int i = 0; i < entries.Length; i++)
         {
-            if (entries[i].Level == level)
-            {
-                count++;
-            }
+            matches[i] = entries[i].Level == level;
         }
-        LogEntry[] levelEntries = new LogEntry[count];
-        int position = 0;
-        for (int i = 0; i < entries.Length; i++)
-        {
-            if (entries[i].Level == level)
-            {
-                levelEntries[position] = entries[i];
-                position++;
-            }
-        }
-        return levelEntries;
+        return CollectMatches(entries, matches);
     }
 
     public static LogEntry[] FilterByCategory(LogEntry[] entries, string category)
     {
-        int count = 0;
+        bool[] matches = new bool[entries.Length];
         for (int i = 0; i < entries.Length; i++)
         {
-            if (entries[i].Category == category)
-            {
-                count++;
-            }
+            matches[i] = entries[i].Category == category;
         }
-        LogEntry[] categoryEntries = new LogEntry[count];
-        int position = 0;
-        for (int i = 0; i < entries.Length; i++)
-        {
-            if (entries[i].Category == category)
-            {
-                categoryEntries[position] = entries[i];
-                position++;
-            }
-        }
-        return categoryEntries;
+        return CollectMatches(entries, matches);
     }
 
     public static LogEntry[] Search(LogEntry[] entries, string text)
     {
-        int count = 0;
+        string lowerText = text.ToLower();
+
+        bool[] matches = new bool[entries.Length];
         for (int i = 0; i < entries.Length; i++)
         {
-            if (entries[i].Message.ToLower().Contains(text.ToLower()))
-            {
-                count++;
-            }
+            matches[i] = entries[i].Message.ToLower().Contains(lowerText);
         }
-        LogEntry[] searchEntries = new LogEntry[count];
-        int position = 0;
-        for (int i = 0; i < entries.Length; i++)
-        {
-            if (entries[i].Message.ToLower().Contains(text.ToLower()))
-            {
-                searchEntries[position] = entries[i];
-                position++;
-            }
-        }
-        return searchEntries;
+        return CollectMatches(entries, matches);
     }
 
     public static int CountByLevel(LogEntry[] entries, string level)
@@ -139,20 +113,22 @@ public class Program
 
     public static string GetServerStatus(LogEntry[] entries)
     {
+        bool hasFatalServerEntry = false;
         bool hasError = false;
-        bool hasFatal = false;
+
         for (int i = 0; i < entries.Length; i++)
         {
             if (entries[i].Level == "Fatal" && entries[i].Category == "Server")
             {
-                hasFatal = true;
+                hasFatalServerEntry = true;
             }
             if (entries[i].Level == "Error")
             {
                 hasError = true;
             }
         }
-        if (hasFatal) return "КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен";
+
+        if (hasFatalServerEntry) return "КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен";
         if (hasError) return "Есть ошибки: требуется проверка";
         return "Сервер работает штатно";
     }
