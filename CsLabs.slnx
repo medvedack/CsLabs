@@ -11,6 +11,10 @@
     <Project Path="sem-1-lab-04-event-log/sem-1-lab-04-event-log/sem-1-lab-04-event-log.csproj" Id="40d0cc72-dade-4880-b59c-20491b96d8fc" />
     <Project Path="sem-1-lab-04-event-log/sem-1-lab-04-tests/sem-1-lab-04-tests.csproj" Id="ac5d5492-14dc-4dca-8409-f398616dc027" />
   </Folder>
+  <Folder Name="/sem-1-lab-05/">
+    <Project Path="sem-1-lab-05/sem-1-lab-05-save-manager/sem-1-lab-05-save-manager.csproj" />
+    <Project Path="sem-1-lab-05/sem-1-lab-05-tests/sem-1-lab-05-tests.csproj" />
+  </Folder>
   <Project Path="practice1/practice1.csproj" Id="1435b1bb-4d6d-41f2-8502-a838e970e6e0" />
   <Project Path="sem-1-lab-00/sem-1-lab-00.csproj" />
   <Project Path="sem-1-lab-01-server-monitoring/sem-1-lab-01-server-monitoring.csproj" />
